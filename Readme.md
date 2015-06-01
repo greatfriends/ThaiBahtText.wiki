@@ -55,10 +55,10 @@ Nuget Package Page: https://www.nuget.org/packages/ThaiBahtText/
 ## ตัวเลือก
 ฟังก์ชั่น ThaiBahtText มี overloads ดังนี้
 
-1. _yourDecimal_.ThaiBahtText(UsesEt mode, Unit unit, int decimalPlaces, bool includeBahtOnly);
-2. _yourDecimal_.ThaiBahtText(ThaiBahtTextOptions options);
+1. _amount_.**ThaiBahtText**(**UsesEt** mode, **Unit** unit, int decimalPlaces, bool includeBahtOnly);
+2. _amount_.**ThaiBahtText**(**ThaiBahtTextOptions** options);
 
-โดยที่ _yourDecimal_ อาจจะเป็น `decimal` หรือ `decimal?` ก็ได้
+โดยที่ _amount_ อาจจะเป็น `decimal` หรือ `decimal?` ก็ได้
 
 คลาส `ThaiBahtTextOptions` ใช้เพื่อส่งค่าตัวเลือกได้สะดวกขึ้น โดยมี properties ดังนี้
 
@@ -68,11 +68,7 @@ UsesEt   | enum     | การใช้เอ็ดเมื่อมีค่�
 Unit     | enum     | กำหนดหน่วยของข้อความที่ต้องการว่า จะเป็น `Unit.Baht` บาท (เป็นค่าเริ่มต้น) `Unit.Million` ล้านบาท `Unit.Billion` พันล้านบาท หรือ `Unit.Trillion` ล้านล้านบาท
 DecimalPlaces | int | จำนวนหน่วยทศนิยม (มีค่าเริ่มต้นเป็น 2) จะถูกนำไปใช้ก็ต่อเมื่อ Unit มีค่าไม่เท่ากับ `Unit.Baht`
 appendBahtOnly | bool | เพิ่มคำว่าถ้วนหรือไม่ (มีค่าเริ่มต้นเป็น true) 
-
-
-เนื่องจากยังไม่สามารถหาข้อสรุปเกี่ยวกับการใช้คำว่า "เอ็ด" ได้ว่า หลักการที่ถูกต้องมีเพียงแบบเดียวหรือไม่
-(จะดำเนินการสอบถามไปยังราชบัณฑิตต่อไป) จึงให้สามารถเลือกใช้ได้ตามต้องการ 2 รูปแบบต่อไปนี้
-โดยส่งค่า enum `UsesEt` ให้กับพารามิเตอร์ `mode` ของเมธอด `ThaiBahtText`
+ 
 
 ### UsesEt.TensOnly
 ThaiBahtText(`UsesEt.TensOnly`)
