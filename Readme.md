@@ -98,5 +98,15 @@ string s25 = (1001M).ThaiBahtText(UsesEt.Always); // หนึ่งพันเ
 string s26 = (1001000000M).ThaiBahtText(UsesEt.Always); // หนึ่งพันเอ็ดล้านบาทถ้วน
 ```
 
+### หน่วยของจำนวนเงิน
+ค่าเริ่มต้นเป็น บาท แต่สามารถเปลี่ยนข้อความผลลัพธ์เป็นหน่วยอื่นได้ เช่น
+```C#
+var million = new ThaiBahtTextOptions(UsesEt.TensOnly, Unit.Million, appendBahtOnly: false);
+var billion = new ThaiBahtTextOptions(UsesEt.TensOnly, Unit.Billion, appendBahtOnly: false);
+
+var s1 = (123456000m).ThaiBahtText(million); // หนึ่งร้อยยี่สิบสามจุดสี่หกล้านบาท
+var s2 = (123456000m).ThaiBahtText(billion); // ศูนย์จุดหนึ่งสองพันล้านบาท
+```
+
 ## ตารางผลลัพธ์
 ดูที่ https://github.com/greatfriends/ThaiBahtText/wiki/Sample-Result
